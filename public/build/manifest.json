@@ -1,0 +1,21 @@
+{
+  "public/images/world-map-dots.svg": {
+    "file": "assets/world-map-dots-3VVh8m7q.svg",
+    "src": "public/images/world-map-dots.svg"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-Cw2C9Q0T.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-DdNW17m6.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

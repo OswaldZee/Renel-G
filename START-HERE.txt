@@ -1,0 +1,27 @@
+RENEL GHANA FOUNDATION WEBSITE
+Simple cPanel setup
+
+You do not need to use Composer, Node.js, or the command line.
+
+1. CREATE A DATABASE
+In cPanel, open "MySQL Database Wizard". Create a database and a database user, then give that user all privileges on the database. Keep the database name, username, and password for step 4.
+
+2. UPLOAD THE WEBSITE
+In cPanel File Manager, upload and extract this ZIP into a folder outside the public web folder if your host allows it. Ask your hosting provider to set your domain's document root to this folder's "public" folder. The website must use that "public" folder as its web root; do not make the whole application folder public.
+
+3. CHECK PHP
+Select PHP 8.3 or newer in cPanel. The setup page will check that the required PHP features are enabled and that the needed folders can be written.
+
+4. RUN THE SETUP
+Open https://YOUR-DOMAIN/install.php in your browser. Replace YOUR-DOMAIN with your real website address. Enter the database details from step 1 and create your administrator account. The password must be at least 12 characters.
+
+The setup page creates the website configuration, database tables, starter content, and administrator account. Use a new, strong password. The selected database must be empty.
+
+5. SIGN IN
+When setup finishes, select "Sign in to your website" or visit https://YOUR-DOMAIN/admin/login.
+
+6. REMOVE THE SETUP FILE
+In cPanel File Manager, remove public/install.php after setup if it is still there. The installation lock also prevents setup from running a second time.
+
+NEED HELP?
+If setup reports a problem, ask your hosting provider to check the PHP requirements and folder permissions. The technical setup log is storage/logs/installer.log. Never share your .env file, database password, or administrator password.

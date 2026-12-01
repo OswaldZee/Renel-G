@@ -1,0 +1,16 @@
+@extends('layouts.app')
+@section('title', 'Donation status | Renel Ghana Foundation')
+@section('description', 'Check the status of your donation to Renel Ghana Foundation.')
+@section('content')
+<section class="container-shell max-w-3xl py-20 text-center md:py-28">
+    @if($donation->status === 'successful')
+        <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#f1f1f1] text-brand-orange-dark"><i data-lucide="check" class="h-7 w-7"></i></span><p class="eyebrow mt-7">Thank you</p><h1 class="mt-3 text-4xl text-forest sm:text-5xl">Your donation is confirmed.</h1><p class="mx-auto mt-5 max-w-xl text-base leading-7 text-charcoal/65">Your contribution of {{ $donation->currency }} {{ number_format((float) $donation->amount, 2) }} has been verified by the payment provider. @if($donation->donor?->email || $donation->checkout_email)A receipt has been sent to your email.@endif</p><div class="mx-auto mt-7 max-w-md border border-forest/10 bg-white p-5 text-left text-sm"><p class="text-charcoal/55">Transaction reference</p><p class="mt-1 break-all font-mono font-semibold text-forest">{{ $donation->reference }}</p></div><span data-verified-donation="{{ $donation->reference }}" data-amount="{{ $donation->amount }}" data-currency="{{ $donation->currency }}" class="hidden"></span>
+    @elseif($donation->status === 'pending')
+        <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#f5f5f5] text-brand-orange-dark"><i data-lucide="clock-3" class="h-7 w-7"></i></span><p class="eyebrow mt-7">Awaiting confirmation</p><h1 class="mt-3 text-4xl text-forest sm:text-5xl">We’re checking your payment.</h1><p class="mx-auto mt-5 max-w-xl text-base leading-7 text-charcoal/65">The provider has not yet confirmed this transaction. This page will not mark it as a donation until server-side verification is complete.</p><div class="mx-auto mt-7 max-w-md border border-forest/10 bg-white p-5 text-left text-sm"><p class="text-charcoal/55">Transaction reference</p><p class="mt-1 break-all font-mono font-semibold text-forest">{{ $donation->reference }}</p></div>
+    @else
+        <span class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#fff1e2] text-brand-orange-dark"><i data-lucide="circle-help" class="h-7 w-7"></i></span><p class="eyebrow mt-7">Payment not confirmed</p><h1 class="mt-3 text-4xl text-forest sm:text-5xl">We could not confirm this payment.</h1><p class="mx-auto mt-5 max-w-xl text-base leading-7 text-charcoal/65">The provider did not verify a successful transaction. Please contact us with the reference below if you believe you were charged.</p><div class="mx-auto mt-7 max-w-md border border-forest/10 bg-white p-5 text-left text-sm"><p class="text-charcoal/55">Transaction reference</p><p class="mt-1 break-all font-mono font-semibold text-forest">{{ $donation->reference }}</p></div>
+    @endif
+    @if(session('payment_error'))<p class="mx-auto mt-5 max-w-xl text-sm text-brand-orange-dark">{{ session('payment_error') }}</p>@endif
+    <div class="mt-9 flex justify-center gap-3"><a href="{{ route('home') }}" class="border border-forest/20 px-5 py-3 text-sm font-semibold text-forest">Return home</a><a href="{{ route('contact') }}" class="bg-forest px-5 py-3 text-sm font-semibold text-white">Contact us</a></div>
+</section>
+@endsection
